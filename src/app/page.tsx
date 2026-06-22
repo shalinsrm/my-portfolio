@@ -1,20 +1,17 @@
 import Experience from "@/components/Experience";
-import Awards from "@/components/Awards";
 import LinkWithIcon from "@/components/LinkWithIcon";
 import Posts from "@/components/Posts";
 import Projects from "@/components/Projects";
 import Socials from "@/components/Socials";
-import { Button } from "@/components/ui/Button";
 import { getPosts } from "@/lib/posts";
-import {
-  ArrowDown,
-  ArrowDownRight,
-  ArrowRightIcon,
-  FileDown,
-} from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import path from "path";
+
+export const metadata = {
+  title: "Home | Shalin Madabhavi",
+};
 
 const blogDirectory = path.join(process.cwd(), "content");
 // const TED_BIRTH_YEAR = 1997;
@@ -28,10 +25,10 @@ export default async function Home() {
       <section className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
         <Image
           className="rounded-lg"
-          src="/shalincropped.jpeg"
+          src="/shalintransparent.png"
           alt="Photo of Shalin"
-          width={200}
-          height={200}
+          width={240}
+          height={240}
           priority
         />
         <div className="flex max-w-[320px] flex-col sm:max-w-full">
@@ -39,12 +36,12 @@ export default async function Home() {
             Hey! I'm Shalin 👋
           </h1>
 
-          <p className="mt-2 whitespace-nowrap text-sm font-medium sm:text-base">
+          <p className="mt-6 whitespace-nowrap text-sm font-medium sm:text-base">
             I'm an avid cybersecurity enthusiast &
           </p>
 
           <p className="mt-2 whitespace-nowrap text-sm font-medium sm:text-base">
-            aspiring engineer from the bay area
+            engineer from the Bay Area.
           </p>
 
           {/* <div className="mt-6 flex items-center gap-1">
@@ -69,12 +66,6 @@ export default async function Home() {
           </p> */}
 
           <section className="mt-6 flex flex-wrap items-center gap-4">
-            <Link href="/resume.pdf" target="_blank">
-              <Button variant="outline">
-                <span className="font-semibold">Resume</span>
-                <FileDown className="ml-2 size-5" />
-              </Button>
-            </Link>
             <Socials />
           </section>
         </div>
@@ -82,8 +73,20 @@ export default async function Home() {
 
       <Experience />
       
-      <Awards />
-      
+      <section className="flex flex-col gap-4">
+        <h2 className="title text-2xl sm:text-3xl">awards & accomplishments</h2>
+        <p className="text-sm font-medium sm:text-base">
+          See some of my awards and accomplishments{" "}
+          <Link
+            href="/achievements"
+            className="font-semibold underline underline-offset-4 transition-colors hover:text-muted-foreground"
+          >
+            here
+          </Link>
+          .
+        </p>
+      </section>
+
       <section className="flex flex-col gap-8">
         <div className="flex justify-between">
           <h2 className="title text-2xl sm:text-3xl">featured projects</h2>

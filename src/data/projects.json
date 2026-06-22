@@ -1,24 +1,41 @@
 {
   "projects": [
     {
-      "name": "picoCTF Solver",
-      "description": "Automatically scrapes picoCTF challenges, sends them to Claude for analysis, downloads/processes files, and prints flags.",
-      "image": "/picoctf-solver.jpg",
+      "name": "This Website",
+      "description": "My personal portfolio: a Next.js site featuring an MDX blog and dynamic, data-driven content throughout.",
+      "image": "/thiswebsite.png",
       "tags": [
-        "Python",
-        "Anthropic API",
-        "Claude Opus",
-        "httpx",
-        "picoCTF",
-        "CTF",
-        "Automation",
-        "Cybersecurity"
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Radix UI",
+        "Vercel"
       ],
       "links": [
         {
-          "name": "GitHub",
-          "href": "https://github.com/shalinsrm/picoctf-solver",
-          "icon": "github"
+          "name": "Website",
+          "href": "https://sha1in.xyz",
+          "icon": "globe"
+        }
+      ]
+    },
+    {
+      "name": "Foothill DECA Website",
+      "description": "The official website for the Foothill DECA chapter - chapter information, events, and resources for members.",
+      "image": "/foothilldecawebsite.png",
+      "tags": [
+        "React",
+        "Vite",
+        "Formspree",
+        "CI/CD (GitHub + Vercel)",
+        "Lucide React"
+      ],
+      "links": [
+        {
+          "name": "Website (temporary link)",
+          "href": "https://foothilldeca.vercel.app/",
+          "icon": "globe"
         }
       ]
     },

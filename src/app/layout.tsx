@@ -18,7 +18,10 @@ const calistoga = Calistoga({
 });
 
 export const metadata: Metadata = {
-  title: "Shalin Madabhavi",
+  title: {
+    default: "Shalin Madabhavi",
+    template: "%s | Shalin Madabhavi",
+  },
   description: "My personal site to showcase my work and experience.",
 };
 
@@ -31,14 +34,14 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased",
+          "flex min-h-screen flex-col bg-background font-sans antialiased",
           inter.variable,
           calistoga.variable,
         )}
       >
         <Providers>
           <Header />
-          <div className="mx-auto flex max-w-3xl flex-col px-8">
+          <div className="mx-auto flex w-full max-w-3xl grow flex-col px-8">
             <main className="grow">{children}</main>
           </div>
           <Footer />

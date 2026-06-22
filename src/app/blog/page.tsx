@@ -2,6 +2,10 @@ import PostsWithSearch from "@/components/PostsWithSearch";
 import { getPosts } from "@/lib/posts";
 import path from "path";
 
+export const metadata = {
+  title: "Blog",
+};
+
 const blogDirectory = path.join(process.cwd(), "content");
 
 export default async function BlogPage() {

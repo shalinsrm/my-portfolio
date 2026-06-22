@@ -1,6 +1,5 @@
 "use client";
 
-import { sendEmail } from "@/lib/actions";
 import { ContactFormSchema } from "@/lib/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PaperPlaneIcon, ReloadIcon } from "@radix-ui/react-icons";
@@ -24,6 +23,8 @@ import { Input } from "./ui/Input";
 import { Textarea } from "./ui/Textarea";
 
 type Inputs = z.infer<typeof ContactFormSchema>;
+
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mwvdkvrg";
 
 export default function ContactForm() {
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
@@ -62,16 +63,30 @@ export default function ContactForm() {
     if (!formData) return;
 
     setShowConfirmDialog(false);
-    const result = await sendEmail(formData);
 
-    if (result.error) {
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          ...formData,
+          _subject: `New message from ${formData.name}!`,
+        }),
+      });
+
+      if (!res.ok) {
+        throw new Error("Failed to send");
+      }
+
+      toast.success("Message sent successfully!");
+      reset();
+      setFormData(null);
+    } catch {
       toast.error("An error occurred! Please try again later.");
-      return;
     }
-
-    toast.success("Message sent successfully!");
-    reset();
-    setFormData(null);
   };
 
   return (

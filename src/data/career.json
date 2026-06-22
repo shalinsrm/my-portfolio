@@ -1,15 +1,24 @@
 {
   "career": [
     {
-      "name": "US Cyber Pipeline",
-      "href": "https://www.uscybergames.com/",
-      "title": "Athlete",
-      "logo": "/uscygames.jpeg",
-      "start": "June 2025",
+      "name": "Alameda County Information Technology Department",
+      "href": "https://itd.alamedacountyca.gov/",
+      "title": "Cloud Infrastructure Intern",
+      "logo": "/alamedaitd.jpeg",
+      "start": "June 2026",
       "description": [
-        "Selected among only 60 elite recruits nationwide for the US Cyber Pipeline program, a prestigious talent development initiative for future U.S. Cyber Team members.",
-        "Completed intensive advanced training in digital forensics, reverse engineering, web exploitation, and cryptography alongside top national high school and collegiate competitors.",
-        "Developed elite-level cybersecurity skills and strengthened high-performance team collaboration in a competitive environment designed to identify America's next generation of cyber defenders."
+        "Working with Microsoft Azure & Terraform to automate PoC environments through Infrastructure as Code"
+      ]
+    },
+    {
+      "name": "UC Berkeley SKY Computing Lab",
+      "href": "https://sky.cs.berkeley.edu/",
+      "title": "Research Assistant",
+      "logo": "/berkeleysky.png",
+      "start": "April 2026",
+      "description": [
+        "Assisting with AI Security research at the UC Berkeley Sky Computing Lab, contributing to a PhD project under the mentorship of PhD students and undergraduate researchers.",
+        "Guided by Prof. Dr. Raluca Ada Popa"
       ]
     },
     {
@@ -24,14 +33,26 @@
       ]
     },
     {
+      "name": "US Cyber Pipeline",
+      "href": "https://www.uscybergames.com/",
+      "title": "Athlete",
+      "logo": "/uscybergames.png",
+      "start": "June 2025",
+      "description": [
+        "Selected among only 60 elite recruits nationwide for the US Cyber Pipeline program, a prestigious talent development initiative for future U.S. Cyber Team members.",
+        "Completed intensive advanced training in digital forensics, reverse engineering, web exploitation, and cryptography alongside top national high school and collegiate competitors.",
+        "Developed elite-level cybersecurity skills and strengthened high-performance team collaboration in a competitive environment designed to identify America's next generation of cyber defenders."
+      ]
+    },
+    {
       "name": "Foothill DECA",
       "href": "http://www.foothilldeca.com/",
-      "title": "Junior Officer of Finance",
+      "title": "Director of Technology",
       "logo": "/deca.jpg",
-      "start": "March 2025",
+      "start": "April 2026",
       "description": [
-        "Oversaw chapter budgeting and financial planning using Google Sheets, streamlining expense tracking and reimbursements for 100+ members.",
-        "Planned and executed the Chipotle fundraiser netting over $1,000 in profit, contributing directly to event funding and member subsidies."
+        "Created social media content, event photography, and graphic designs using Canva to promote DECA activities and increase member engagement.",
+        "Managed and updated the chapter website, ensuring accurate information and effective communication with members."
       ]
     },
     {
@@ -44,18 +65,6 @@
       "description": [
         "Built custom WIX Content Management System site with SEO optimization, UI improvements, and Google Analytics integration.",
         "Enhanced user experience and performance tracking for community engagement platform."
-      ]
-    },
-    {
-      "name": "World AI Forum (WAIFO)",
-      "href": "https://waifo.org",
-      "title": "Software Engineering Intern",
-      "logo": "/waifo-internship.jpg", 
-      "start": "June 2025",
-      "end": "August 2025",
-      "description": [
-        "Developed responsive webpages using HTML/CSS/JS within Content Management System, improving performance and SEO rankings.",
-        "Implemented Google reCAPTCHA and resolved backend vulnerabilities, reducing spam submissions significantly."
       ]
     }
   ]

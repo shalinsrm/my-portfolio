@@ -7,6 +7,10 @@ const navLinks = [
     href: "/",
   },
   {
+    name: "achievements",
+    href: "/achievements",
+  },
+  {
     name: "projects",
     href: "/projects",
   },

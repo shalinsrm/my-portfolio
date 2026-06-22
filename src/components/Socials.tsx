@@ -1,7 +1,7 @@
 import data from "@/data/socials.json";
 import { socialSchema } from "@/lib/schemas";
 import Icon from "./Icon";
-import { FaSpotify } from "react-icons/fa";
+import { FaDiscord, FaSpotify } from "react-icons/fa";
 
 export default function Socials() {
   const socials = socialSchema.parse(data).socials;
@@ -18,7 +18,13 @@ export default function Socials() {
           title={item.name}
         >
           <span className="sr-only">{item.name}</span>
-          <Icon name={item.icon} aria-hidden="true" className="size-5" />
+          {item.name === "Spotify" ? (
+            <FaSpotify aria-hidden="true" className="size-5" />
+          ) : item.name === "Discord" ? (
+            <FaDiscord aria-hidden="true" className="size-5" />
+          ) : (
+            <Icon name={item.icon} aria-hidden="true" className="size-5" />
+          )}
         </a>
       ))}
     </section>

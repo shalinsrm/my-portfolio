@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const lastUpdated = "Sep 2024";
+const lastUpdated = "Jun 2026";
 
 export default function page() {
   return (
@@ -23,13 +23,7 @@ export default function page() {
           creation, no tracking cookies, and definitely no sneaky data
           gathering.
         </p>
-        <h3>1. Chatbot Conversations</h3>
-        <p>
-          If you send a message through the chatbot, it might be stored for
-          caching and training purposes. So please avoid sharing any
-          confidential info in the chat.
-        </p>
-        <h3>2. Contact Info</h3>
+        <h3>Contact Info</h3>
         <p>
           If you reach out via email or the contact form, the info you provide
           is entirely up to you. I&apos;ll only use it to reply and have a
@@ -47,12 +41,6 @@ export default function page() {
           I don&apos;t sell, trade, or rent your personal info. If you shared
           something sensitive by accident, feel free to reach out, and I&apos;ll
           help you remove it.
-        </p>
-        <h2 className="title">Security (The Internet Isn&apos;t Perfect)</h2>
-        <p>
-          I&apos;ll do my best to keep any info you share safe, but let&apos;s
-          be real—no system is foolproof. While I&apos;ll take reasonable steps
-          to protect your info, I can&apos;t promise 100% security.
         </p>
         <h2 className="title">Policy Updates (No Surprises)</h2>
         <p>
