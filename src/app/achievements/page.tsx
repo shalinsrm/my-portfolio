@@ -154,7 +154,7 @@ export default function Achievements() {
             build real ethical-hacking skills - and a hobby that&apos;s consumed more weekends than I&apos;d like to admit 😅
           </p>
         </div>
-        <CtfPlacements placements={ctfPlacements} initialCount={5} />
+        <CtfPlacements placements={ctfPlacements} initialCount={3} />
       </section>
 
       {/* ---- Achievements ---- */}
