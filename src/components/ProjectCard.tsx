@@ -32,19 +32,17 @@ export function ProjectCard({ project }: Props) {
           />
         )}
       </CardHeader>
-      <CardContent className="flex flex-col gap-2">
+      {/* grow pushes the footer (tags + links) to the bottom so the tags
+          line up across cards regardless of title/description length. */}
+      <CardContent className="flex grow flex-col gap-2">
         <CardTitle>{name}</CardTitle>
-        {/* Fixed min-height so tags line up across cards regardless of
-            description length. */}
-        <div className="sm:min-h-24">
-          <Markdown className="prose max-w-full text-pretty font-sans text-xs text-muted-foreground dark:prose-invert">
-            {description}
-          </Markdown>
-        </div>
+        <Markdown className="prose max-w-full text-pretty font-sans text-xs text-muted-foreground dark:prose-invert">
+          {description}
+        </Markdown>
       </CardContent>
-      <CardFooter className="flex h-full flex-col items-start justify-between gap-4">
+      <CardFooter className="flex flex-col items-start gap-4">
         {tags && tags.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1">
+          <div className="flex flex-wrap gap-1">
             {tags.toSorted().map((tag) => (
               <Badge
                 key={tag}

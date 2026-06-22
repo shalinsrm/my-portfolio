@@ -186,7 +186,7 @@ export default function ContactForm() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Let me fix that</AlertDialogCancel>
+            <AlertDialogCancel>Edit email</AlertDialogCancel>
             <AlertDialogAction onClick={processForm} disabled={isSubmitting}>
               {isSubmitting ? (
                 <>

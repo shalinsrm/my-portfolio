@@ -40,6 +40,26 @@
       ]
     },
     {
+      "name": "Pleasanton Community of Character Collaborative Website",
+      "description": "Website I built for my local nonprofit, the Pleasanton Community of Character Collaborative - and helped build their social media.",
+      "image": "/communityofcharacterwebsite.png",
+      "tags": [
+        "Wix",
+        "CMS",
+        "SEO",
+        "Graphic Design",
+        "Social Media",
+        "Marketing"
+      ],
+      "links": [
+        {
+          "name": "Website",
+          "href": "https://www.communityofcharacter.org/",
+          "icon": "globe"
+        }
+      ]
+    },
+    {
       "name": "VolunteerLink",
       "description": "A platform where youth can discover volunteer opportunities and organizations can share their service projects.",
       "image": "/volunteerlink.png",
