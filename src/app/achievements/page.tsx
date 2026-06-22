@@ -193,7 +193,7 @@ export default function Achievements() {
         <div className="flex flex-col gap-4">
           {certifications.map((cert, i) => (
             <Card key={i}>
-              <CardContent className="flex items-start gap-4 p-4">
+              <CardContent className="flex items-center gap-4 p-4">
                 <Avatar className="size-12 border bg-white">
                   <AvatarImage
                     src={cert.logo}
