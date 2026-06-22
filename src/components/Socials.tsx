@@ -8,13 +8,17 @@ export default function Socials() {
 
   return (
     <section className="flex gap-6">
-      {socials.map((item) => (
+      {socials.map((item) => {
+        // The Email icon points to the internal contact form — open it in the
+        // same tab instead of a new one.
+        const sameTab = item.name === "Email";
+        return (
         <a
           href={item.href}
           key={item.name}
-          target="_blank"
+          target={sameTab ? undefined : "_blank"}
           className="text-muted-foreground hover:text-foreground"
-          rel="noopener noreferrer"
+          rel={sameTab ? undefined : "noopener noreferrer"}
           title={item.name}
         >
           <span className="sr-only">{item.name}</span>
@@ -26,7 +30,8 @@ export default function Socials() {
             <Icon name={item.icon} aria-hidden="true" className="size-5" />
           )}
         </a>
-      ))}
+        );
+      })}
     </section>
   );
 }

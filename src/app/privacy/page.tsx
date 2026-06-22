@@ -51,11 +51,9 @@ export default function page() {
         </p>
         <h2 className="title">Got Questions?</h2>
         <p>
-          If you have any questions, concerns, or just want to say hi, drop me
-          an email at{" "}
-          <Link href="mailto:shalin.srm@gmail.com">shalin.srm@gmail.com</Link> or use
-          the <Link href="/contact">contact form</Link>. I&apos;d love to hear
-          from you!
+          If you have any questions, concerns, or just want to say hi, use the{" "}
+          <Link href="/contact">contact form</Link>. I&apos;d love to hear from
+          you!
         </p>
       </div>
     </article>
