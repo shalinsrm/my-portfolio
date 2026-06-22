@@ -41,7 +41,7 @@ export default async function Home() {
           </p>
 
           <p className="mt-2 whitespace-nowrap text-sm font-medium sm:text-base">
-            engineer from the Bay Area.
+            engineer from the Bay Area 🌉
           </p>
 
           {/* <div className="mt-6 flex items-center gap-1">
