@@ -20,13 +20,6 @@ const ctfPlacements = [
     report: "/Shalin%20Madabhavi%20-%202026%20Spring%20Team.pdf",
   },
   {
-    place: "1st / 11th",
-    title: "US Cyber Games SVI CTF",
-    detail: "#1 US high schooler · 11th of 549 individually",
-    year: "2026",
-    image: "/uscybergamesctf.png",
-  },
-  {
     place: "1st",
     title: "THEM?!CTF 2026",
     detail: "1st of 905 teams",
@@ -57,6 +50,13 @@ const ctfPlacements = [
     detail: "9th of 1134 teams",
     year: "2026",
     image: "/gpnctf.png",
+  },
+  {
+    place: "11th",
+    title: "US Cyber Games SVI CTF",
+    detail: "11th of 549 individually",
+    year: "2026",
+    image: "/uscybergamesctf.png",
   },
   {
     place: "11th",
