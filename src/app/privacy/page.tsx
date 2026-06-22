@@ -1,5 +1,9 @@
 import Link from "next/link";
 
+export const metadata = {
+  title: "Privacy",
+};
+
 const lastUpdated = "Jun 2026";
 
 export default function page() {
