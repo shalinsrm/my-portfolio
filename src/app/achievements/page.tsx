@@ -46,17 +46,17 @@ const ctfPlacements = [
   },
   {
     place: "9th",
+    title: "US Cyber Games SVI CTF",
+    detail: "9th of 549 individually · Earned a spot in the US Cyber Combine",
+    year: "2026",
+    image: "/uscyberopen2026playercard.png",
+  },
+  {
+    place: "9th",
     title: "GPN CTF 2026",
     detail: "9th of 1134 teams",
     year: "2026",
     image: "/gpnctf.png",
-  },
-  {
-    place: "11th",
-    title: "US Cyber Games SVI CTF",
-    detail: "11th of 549 individually",
-    year: "2026",
-    image: "/uscybergamesctf.png",
   },
   {
     place: "11th",
