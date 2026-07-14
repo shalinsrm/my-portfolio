@@ -11,10 +11,14 @@ interface Placement {
   title: string;
   detail: string;
   year: string;
+  /** Competition end date (YYYY-MM-DD), used for the "Recent" sort. */
+  date?: string;
   image?: string;
   report?: string;
   link?: { href: string; label: string };
 }
+
+type SortMode = "ranking" | "recent";
 
 interface Props {
   placements: Placement[];
@@ -32,6 +36,7 @@ function placeColor(place: string) {
 
 export default function CtfPlacements({ placements, initialCount }: Props) {
   const [expanded, setExpanded] = useState(false);
+  const [sort, setSort] = useState<SortMode>("ranking");
   const [activeImage, setActiveImage] = useState<{
     src: string;
     alt: string;
@@ -47,18 +52,56 @@ export default function CtfPlacements({ placements, initialCount }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [activeImage]);
 
+  // "recent" sorts by competition end date (newest first); "ranking" keeps the
+  // curated order the data is written in.
+  const ordered =
+    sort === "recent"
+      ? [...placements].sort(
+          (a, b) =>
+            new Date(b.date ?? 0).getTime() - new Date(a.date ?? 0).getTime(),
+        )
+      : placements;
+
   const collapsible =
-    typeof initialCount === "number" && placements.length > initialCount;
+    typeof initialCount === "number" && ordered.length > initialCount;
   const visible =
-    collapsible && !expanded ? placements.slice(0, initialCount) : placements;
-  const hiddenCount = placements.length - (initialCount ?? 0);
+    collapsible && !expanded ? ordered.slice(0, initialCount) : ordered;
+  const hiddenCount = ordered.length - (initialCount ?? 0);
 
   return (
     <>
+      <div>
+        <div className="mb-0.5 flex justify-end">
+          <div className="inline-flex rounded-lg bg-muted p-0.5 text-xs font-medium">
+          {(
+            [
+              ["ranking", "Ranking"],
+              ["recent", "Recent"],
+            ] as [SortMode, string][]
+          ).map(([mode, label]) => (
+            <button
+              key={mode}
+              type="button"
+              onClick={() => setSort(mode)}
+              className={`rounded-md px-3 py-1 transition-colors ${
+                sort === mode
+                  ? "bg-background text-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <Card>
         <CardContent className="divide-y p-0">
-          {visible.map((ctf, i) => (
-            <div key={i} className="flex items-center gap-4 px-5 py-4">
+          {visible.map((ctf) => (
+            <div
+              key={ctf.title}
+              className="flex items-center gap-4 px-5 py-4"
+            >
               <span className="w-28 shrink-0 whitespace-nowrap text-base font-bold tabular-nums">
                 {ctf.place.split("/").map((part, idx) => {
                   const rank = part.trim();
@@ -147,6 +190,7 @@ export default function CtfPlacements({ placements, initialCount }: Props) {
           )}
         </CardContent>
       </Card>
+      </div>
 
       {/* Lightbox: click the backdrop (or press Escape) to close. */}
       {activeImage && (

@@ -16,6 +16,7 @@ const ctfPlacements = [
     detail:
       "1st HS team of 691 · 5th overall of 3634 · solved every challenge (top 0.1%)",
     year: "2026",
+    date: "2026-04-26",
     image: "/nclteam2026hs.png",
     report: "/Shalin%20Madabhavi%20-%202026%20Spring%20Team.pdf",
   },
@@ -24,6 +25,7 @@ const ctfPlacements = [
     title: "THEM?!CTF 2026",
     detail: "1st of 905 teams",
     year: "2026",
+    date: "2026-05-31",
     image: "/themctf.png",
   },
   {
@@ -31,6 +33,7 @@ const ctfPlacements = [
     title: "Lockheed Martin CyberQuest",
     detail: "2nd place overall",
     year: "2026",
+    date: "2026-04-25",
     image: "/cyberquest.png",
     link: {
       href: "https://www.lockheedmartin.com/en-us/who-we-are/communities/cyber-quest/cyber-quest-past-quests/cyberquest-2026.html",
@@ -42,13 +45,23 @@ const ctfPlacements = [
     title: "TJCTF 2026",
     detail: "5th place · high school bracket",
     year: "2026",
+    date: "2026-05-17",
     image: "/tjctf.png",
+  },
+  {
+    place: "8th",
+    title: "BroncoCTF 2026",
+    detail: "8th of 753 teams",
+    year: "2026",
+    date: "2026-07-12",
+    image: "/broncoctf2026.png",
   },
   {
     place: "9th",
     title: "US Cyber Games SVI CTF",
     detail: "9th of 549 individually · Earned a spot in the US Cyber Combine",
     year: "2026",
+    date: "2026-06-14",
     image: "/uscyberopen2026playercard.png",
   },
   {
@@ -56,22 +69,41 @@ const ctfPlacements = [
     title: "GPN CTF 2026",
     detail: "9th of 1134 teams",
     year: "2026",
+    date: "2026-06-06",
     image: "/gpnctf.png",
+  },
+  {
+    place: "9th",
+    title: "V1T CTF 2026",
+    detail: "9th of 953 teams",
+    year: "2026",
+    date: "2026-06-28",
+    image: "/v1tctf2026.png",
   },
   {
     place: "11th",
     title: "National Cyber League — Fall 2025",
     detail: "11th of 454 teams (graduate/collegiate) · 2950/3000",
     year: "2025",
+    date: "2025-11-09",
     image: "/ncl.jpeg",
     report:
       "/Shalin%20Madabhavi%20-%20Cyber%20Skyline%20Report%20Fall%202025%20Team.pdf",
+  },
+  {
+    place: "14th",
+    title: "SekaiCTF 2026",
+    detail: "14th of 926 teams",
+    year: "2026",
+    date: "2026-06-29",
+    image: "/sekaictf2026.png",
   },
   {
     place: "14th / 35th",
     title: "PicoCTF 2026",
     detail: "14th of 1351 US teams · 35th of 8777 worldwide",
     year: "2026",
+    date: "2026-03-19",
     image: "/picoctf2026.png",
   },
   {
@@ -79,6 +111,7 @@ const ctfPlacements = [
     title: "DEF CON CTF Qualifiers",
     detail: "20th of 686 teams — one of the hardest CTFs in the world",
     year: "2026",
+    date: "2026-05-24",
     image: "/defconctf2026.png",
   },
   {
@@ -86,6 +119,7 @@ const ctfPlacements = [
     title: "PicoCTF 2025",
     detail: "28th of 1817 US teams · 218th of 10460 worldwide",
     year: "2025",
+    date: "2025-03-17",
     image: "/picoctf2025.png",
   },
 ];
