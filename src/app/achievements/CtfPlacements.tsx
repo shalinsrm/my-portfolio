@@ -70,126 +70,127 @@ export default function CtfPlacements({ placements, initialCount }: Props) {
 
   return (
     <>
-      <div>
-        <div className="mb-0.5 flex justify-end">
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 className="title text-2xl sm:text-3xl">cybersecurity competitions</h2>
           <div className="inline-flex rounded-lg bg-muted p-0.5 text-xs font-medium">
-          {(
-            [
-              ["ranking", "Ranking"],
-              ["recent", "Recent"],
-            ] as [SortMode, string][]
-          ).map(([mode, label]) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() => setSort(mode)}
-              className={`rounded-md px-3 py-1 transition-colors ${
-                sort === mode
-                  ? "bg-background text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <Card>
-        <CardContent className="divide-y p-0">
-          {visible.map((ctf) => (
-            <div
-              key={ctf.title}
-              className="flex items-center gap-4 px-5 py-4"
-            >
-              <span className="w-28 shrink-0 whitespace-nowrap text-base font-bold tabular-nums">
-                {ctf.place.split("/").map((part, idx) => {
-                  const rank = part.trim();
-                  return (
-                    <span key={idx}>
-                      {idx > 0 && (
-                        <span className="text-muted-foreground"> / </span>
-                      )}
-                      <span className={placeColor(rank)}>{rank}</span>
-                    </span>
-                  );
-                })}
-              </span>
-              <div className="flex-1">
-                <h3 className="font-bold leading-tight">{ctf.title}</h3>
-                <p className="text-sm text-muted-foreground">{ctf.detail}</p>
-                {(ctf.report || ctf.link) && (
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    {ctf.report && (
-                      <a
-                        href={ctf.report}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors hover:bg-accent hover:text-accent-foreground"
-                      >
-                        View Score Report
-                        <ExternalLink className="size-4" />
-                      </a>
-                    )}
-                    {ctf.link && (
-                      <a
-                        href={ctf.link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors hover:bg-accent hover:text-accent-foreground"
-                      >
-                        {ctf.link.label}
-                        <ExternalLink className="size-4" />
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-              {ctf.image && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setActiveImage({
-                      src: ctf.image!,
-                      alt: `${ctf.title} screenshot`,
-                    })
-                  }
-                  className="hidden shrink-0 overflow-hidden rounded-md border transition-opacity hover:opacity-80 sm:block"
-                  aria-label={`View ${ctf.title} screenshot`}
-                >
-                  <Image
-                    src={ctf.image}
-                    alt={`${ctf.title} screenshot`}
-                    width={112}
-                    height={70}
-                    className="h-[70px] w-28 object-cover"
-                  />
-                </button>
-              )}
-              <span className="hidden text-xs text-muted-foreground md:inline">
-                {ctf.year}
-              </span>
-            </div>
-          ))}
-          {collapsible && (
-            <div className="flex justify-center py-2">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setExpanded((prev) => !prev)}
-                className="gap-1 text-muted-foreground"
+            {(
+              [
+                ["ranking", "Ranking"],
+                ["recent", "Recent"],
+              ] as [SortMode, string][]
+            ).map(([mode, label]) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => setSort(mode)}
+                className={`rounded-md px-3 py-1 transition-colors ${
+                  sort === mode
+                    ? "bg-background text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
               >
-                {expanded ? "Show less" : `Show ${hiddenCount} more`}
-                <ChevronDown
-                  className={`size-4 transition-transform ${
-                    expanded ? "rotate-180" : ""
-                  }`}
-                />
-              </Button>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <Card>
+          <CardContent className="divide-y p-0">
+            {visible.map((ctf) => (
+              <div
+                key={ctf.title}
+                className="flex items-center gap-4 px-5 py-4"
+              >
+                <span className="w-28 shrink-0 whitespace-nowrap text-base font-bold tabular-nums">
+                  {ctf.place.split("/").map((part, idx) => {
+                    const rank = part.trim();
+                    return (
+                      <span key={idx}>
+                        {idx > 0 && (
+                          <span className="text-muted-foreground"> / </span>
+                        )}
+                        <span className={placeColor(rank)}>{rank}</span>
+                      </span>
+                    );
+                  })}
+                </span>
+                <div className="flex-1">
+                  <h3 className="font-bold leading-tight">{ctf.title}</h3>
+                  <p className="text-sm text-muted-foreground">{ctf.detail}</p>
+                  {(ctf.report || ctf.link) && (
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                      {ctf.report && (
+                        <a
+                          href={ctf.report}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors hover:bg-accent hover:text-accent-foreground"
+                        >
+                          View Score Report
+                          <ExternalLink className="size-4" />
+                        </a>
+                      )}
+                      {ctf.link && (
+                        <a
+                          href={ctf.link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors hover:bg-accent hover:text-accent-foreground"
+                        >
+                          {ctf.link.label}
+                          <ExternalLink className="size-4" />
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+                {ctf.image && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveImage({
+                        src: ctf.image!,
+                        alt: `${ctf.title} screenshot`,
+                      })
+                    }
+                    className="hidden shrink-0 overflow-hidden rounded-md border transition-opacity hover:opacity-80 sm:block"
+                    aria-label={`View ${ctf.title} screenshot`}
+                  >
+                    <Image
+                      src={ctf.image}
+                      alt={`${ctf.title} screenshot`}
+                      width={112}
+                      height={70}
+                      className="h-[70px] w-28 object-cover"
+                    />
+                  </button>
+                )}
+                <span className="hidden text-xs text-muted-foreground md:inline">
+                  {ctf.year}
+                </span>
+              </div>
+            ))}
+            {collapsible && (
+              <div className="flex justify-center py-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setExpanded((prev) => !prev)}
+                  className="gap-1 text-muted-foreground"
+                >
+                  {expanded ? "Show less" : `Show ${hiddenCount} more`}
+                  <ChevronDown
+                    className={`size-4 transition-transform ${
+                      expanded ? "rotate-180" : ""
+                    }`}
+                  />
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
       </div>
 
       {/* Lightbox: click the backdrop (or press Escape) to close. */}

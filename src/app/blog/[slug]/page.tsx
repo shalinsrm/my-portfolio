@@ -1,6 +1,8 @@
+import TableOfContents from "@/components/blog/TableOfContents";
 import LinkWithIcon from "@/components/LinkWithIcon";
 import MDXContent from "@/components/MDXContent";
 import { getPostBySlug, getPosts } from "@/lib/posts";
+import { extractToc } from "@/lib/toc";
 import { formatDate } from "@/lib/utils";
 import { ArrowLeftIcon } from "@radix-ui/react-icons";
 import Image from "next/image";
@@ -26,6 +28,7 @@ export default async function Post({ params }: { params: { slug: string } }) {
 
   const { metadata, content } = post;
   const { title, image, publishedAt } = metadata;
+  const toc = extractToc(content);
 
   return (
     <article className="mt-8 flex flex-col gap-8 pb-16">
@@ -49,7 +52,14 @@ export default async function Post({ params }: { params: { slug: string } }) {
         </p>
       </header>
 
-      <main className="prose dark:prose-invert">
+      {/* Sticky table of contents, floated into the right margin on wide screens. */}
+      {toc.length > 0 && (
+        <aside className="fixed left-[calc(50%+25rem)] top-32 hidden max-h-[calc(100vh-9rem)] w-52 overflow-y-auto xl:block">
+          <TableOfContents items={toc} />
+        </aside>
+      )}
+
+      <main className="prose max-w-full dark:prose-invert">
         <MDXContent source={content} />
       </main>
     </article>

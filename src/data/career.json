@@ -1,13 +1,14 @@
 {
   "career": [
     {
-      "name": "Alameda County Information Technology Department",
-      "href": "https://itd.alamedacountyca.gov/",
-      "title": "Cloud Infrastructure Intern",
-      "logo": "/alamedaitd.jpeg",
-      "start": "June 2026",
+      "name": "US Cyber Team",
+      "href": "https://www.uscybergames.com/",
+      "title": "Athlete",
+      "logo": "/uscybergames.png",
+      "start": "October 2026",
       "description": [
-        "Working with Microsoft Azure & Terraform to automate PoC environments through Infrastructure as Code"
+        "Representing the United States in international cybersecurity competitions as one of 32 selected members of the US Cyber Team",
+        "Fun Fact: I'm the youngest member on the team!"
       ]
     },
     {
@@ -28,20 +29,8 @@
       "logo": "/foothillcybersecurity.png",
       "start": "February 2025",
       "description": [
-        "Created interactive cybersecurity activities and delivered technical presentations at weekly meetings to engage and educate club members.",
-        "Encouraged member participation in CTF competitions by promoting upcoming events, guiding sign-ups, and fostering a collaborative, competitive environment."
-      ]
-    },
-    {
-      "name": "US Cyber Pipeline",
-      "href": "https://www.uscybergames.com/",
-      "title": "Athlete",
-      "logo": "/uscybergames.png",
-      "start": "June 2025",
-      "description": [
-        "Selected among only 60 elite recruits nationwide for the US Cyber Pipeline program, a prestigious talent development initiative for future U.S. Cyber Team members.",
-        "Completed intensive advanced training in digital forensics, reverse engineering, web exploitation, and cryptography alongside top national high school and collegiate competitors.",
-        "Developed elite-level cybersecurity skills and strengthened high-performance team collaboration in a competitive environment designed to identify America's next generation of cyber defenders."
+        "Create interactive cybersecurity activities and deliver technical presentations at weekly meetings to engage and educate club members.",
+        "Promote participation in cybersecurity competitions such as CyberPatriot, picoCTF, and Lockheed Martin CyberQuest by coordinating registrations and facilitating team preparation"
       ]
     },
     {
@@ -51,14 +40,25 @@
       "logo": "/deca.jpg",
       "start": "April 2026",
       "description": [
-        "Created social media content, event photography, and graphic designs using Canva to promote DECA activities and increase member engagement.",
-        "Managed and updated the chapter website, ensuring accurate information and effective communication with members."
+        "Create social media content, event photography, and graphic designs using Canva to promote DECA activities and increase member engagement.",
+        "Manage and update the chapter website, ensuring accurate information and effective communication with members."
+      ]
+    },
+    {
+      "name": "Alameda County Information Technology Department",
+      "href": "https://itd.alamedacountyca.gov/",
+      "title": "Cloud Infrastructure Intern",
+      "logo": "/alamedaitd.jpeg",
+      "start": "June 2026",
+      "end": "July 2026",
+      "description": [
+        "Working with Microsoft Azure & Terraform to automate PoC environments through Infrastructure as Code"
       ]
     },
     {
       "name": "Pleasanton Community of Character Collaborative",
       "href": "http://communityofcharacter.org",
-      "title": "Software Engineering Intern", 
+      "title": "Web Development Intern",
       "logo": "/pleasanton-internship.jpeg",
       "start": "October 2025",
       "end": "February 2026",

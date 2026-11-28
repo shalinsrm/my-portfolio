@@ -1,6 +1,45 @@
 {
   "projects": [
     {
+      "name": "Pincer",
+      "description": "Collaborated with UC Berkeley PhD students and professors to develop Pincer, a resource-level security framework for AI agents that dynamically enforces user-specific least-privilege policies",
+      "image": "/pincer.png",
+      "tags": [
+        "AI Security",
+        "LLM Agents",
+        "Digital Twins",
+        "Access Control",
+        "Cryptography",
+        "Least Privilege"
+      ],
+      "links": [
+        {
+          "name": "Paper",
+          "href": "https://arxiv.org/abs/2610.02569",
+          "icon": "globe"
+        }
+      ]
+    },
+    {
+      "name": "Foothill DECA Website",
+      "description": "The official website for the Foothill DECA chapter - chapter information, events, and resources for members.",
+      "image": "/foothilldecawebsite.png",
+      "tags": [
+        "React",
+        "Vite",
+        "Formspree",
+        "CI/CD (GitHub + Vercel)",
+        "Lucide React"
+      ],
+      "links": [
+        {
+          "name": "Website",
+          "href": "https://foothilldeca.com",
+          "icon": "globe"
+        }
+      ]
+    },
+    {
       "name": "This Website",
       "description": "My personal portfolio: a Next.js site featuring an MDX blog and dynamic, data-driven content throughout.",
       "image": "/thiswebsite.png",
@@ -21,25 +60,6 @@
       ]
     },
     {
-      "name": "Foothill DECA Website",
-      "description": "The official website for the Foothill DECA chapter - chapter information, events, and resources for members.",
-      "image": "/foothilldecawebsite.png",
-      "tags": [
-        "React",
-        "Vite",
-        "Formspree",
-        "CI/CD (GitHub + Vercel)",
-        "Lucide React"
-      ],
-      "links": [
-        {
-          "name": "Website (temporary link)",
-          "href": "https://foothilldeca.vercel.app/",
-          "icon": "globe"
-        }
-      ]
-    },
-    {
       "name": "Pleasanton Community of Character Collaborative Website",
       "description": "Website I built for my local nonprofit, the Pleasanton Community of Character Collaborative - and helped build their social media.",
       "image": "/communityofcharacterwebsite.png",
@@ -55,28 +75,6 @@
         {
           "name": "Website",
           "href": "https://www.communityofcharacter.org/",
-          "icon": "globe"
-        }
-      ]
-    },
-    {
-      "name": "VolunteerLink",
-      "description": "A platform where youth can discover volunteer opportunities and organizations can share their service projects.",
-      "image": "/volunteerlink.png",
-      "tags": [
-        "Astro",
-        "Bun",
-        "Express.js",
-        "Google Maps API",
-        "MongoDB",
-        "Node.js",
-        "Tailwind CSS",
-        "Arch Linux"
-      ],
-      "links": [
-        {
-          "name": "Devpost",
-          "href": "https://devpost.com/software/volunteerlink?ref_content=my-projects-tab&ref_feature=my_projects",
           "icon": "globe"
         }
       ]

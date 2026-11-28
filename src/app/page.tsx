@@ -3,7 +3,9 @@ import LinkWithIcon from "@/components/LinkWithIcon";
 import Posts from "@/components/Posts";
 import Projects from "@/components/Projects";
 import Socials from "@/components/Socials";
+import NowPlaying from "@/components/NowPlaying";
 import { getPosts } from "@/lib/posts";
+import { BLOG_ENABLED } from "@/lib/features";
 import { ArrowDown, ArrowDownRight, ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,14 +20,14 @@ const blogDirectory = path.join(process.cwd(), "content");
 const LIMIT = 2; // max show 2
 
 export default async function Home() {
-  const posts = await getPosts(blogDirectory, LIMIT);
+  const posts = BLOG_ENABLED ? await getPosts(blogDirectory, LIMIT) : [];
 
   return (
     <article className="mt-8 flex flex-col gap-16 pb-16">
       <section className="flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
         <Image
           className="rounded-lg"
-          src="/shalintransparent.png"
+          src="/shalinoutlinetransparent.png"
           alt="Photo of Shalin"
           width={240}
           height={240}
@@ -36,7 +38,7 @@ export default async function Home() {
             Hey! I'm Shalin 👋
           </h1>
 
-          <p className="mt-6 whitespace-nowrap text-sm font-medium sm:text-base">
+          <p className="mt-4 whitespace-nowrap text-sm font-medium sm:text-base">
             I'm an avid cybersecurity enthusiast &
           </p>
 
@@ -65,14 +67,17 @@ export default async function Home() {
             instead.
           </p> */}
 
-          <section className="mt-6 flex flex-wrap items-center gap-4">
+          <section className="mt-4 flex flex-wrap items-center gap-4">
             <Socials />
           </section>
+          <div className="mt-5 w-full">
+            <NowPlaying />
+          </div>
         </div>
       </section>
 
       <Experience />
-      
+
       <section className="flex flex-col gap-4">
         <h2 className="title text-2xl sm:text-3xl">awards & accomplishments</h2>
         <p className="text-sm font-medium sm:text-base">
@@ -100,18 +105,20 @@ export default async function Home() {
         <Projects limit={LIMIT} />
       </section>
 
-      <section className="flex flex-col gap-8">
-        <div className="flex justify-between">
-          <h2 className="title text-3xl">recent posts</h2>
-          <LinkWithIcon
-            href="/blog"
-            position="right"
-            icon={<ArrowRightIcon className="size-5" />}
-            text="view more"
-          />
-        </div>
-        <Posts posts={posts} />
-      </section>
+      {BLOG_ENABLED && (
+        <section className="flex flex-col gap-8">
+          <div className="flex justify-between">
+            <h2 className="title text-3xl">recent posts</h2>
+            <LinkWithIcon
+              href="/blog"
+              position="right"
+              icon={<ArrowRightIcon className="size-5" />}
+              text="view more"
+            />
+          </div>
+          <Posts posts={posts} />
+        </section>
+      )}
     </article>
   );
 }

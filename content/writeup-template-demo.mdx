@@ -1,0 +1,95 @@
+---
+title: "Writeup Template & Feature Demo"
+publishedAt: "2026-07-14"
+---
+
+This post shows off every building block available for writeups - the sticky
+table of contents, callouts, the challenge card, and syntax-highlighted code
+blocks. Use it as a template. (Feel free to delete it later.)
+
+<ChallengeInfo
+  name="ScrabASM"
+  difficulty="Easy"
+  author="bliutech"
+  category="Pwn"
+  points="105"
+  solves="305"
+  file="/resume.pdf"
+  flag="lactf{gg_y0u_sp3ll3d_sh3llc0d3}"
+/>
+
+## Foreword
+
+I'm relatively new to pwn, having only started seriously learning it recently.
+I mainly come from a reverse-engineering background, so C and low-level concepts
+aren't new to me.
+
+This one was fairly easy, but it was a fun beginner brain teaser.
+
+## Understanding the program
+
+In the `chall.c` we're provided, the start of the main function is simple.
+
+- We seed `rand()` with `srand(time(NULL));` which seeds it with the epoch time.
+
+<Info>
+Epoch time (or **Unix time**) is the number of seconds since Jan 1st, 1970
+00:00:00 UTC. Using `time.time()` from Python you can see the current epoch time
+down to the microsecond!
+</Info>
+
+- Then a `for` loop iterates through the 14-element hand array.
+
+<Important>
+The hand is only displayed to us **once** - this is crucial to know later on.
+</Important>
+
+### Swapping tiles
+
+Continuing the code analysis, let's look at the first option `Swap a tile`.
+
+```c
+int swap_tile(int idx) {
+    if (idx < 0 || idx > 13) return -1;
+    hand[idx] = rand() & 0xFF;
+    return 0;
+}
+```
+
+<Warning>
+There's no bounds check re-validation after the swap, which we'll abuse.
+</Warning>
+
+## Exploiting the program
+
+Here's the final solve script, commented for clarity:
+
+```python
+#!/usr/bin/env python3
+from pwn import *
+from ctypes import CDLL
+
+def conn():
+    return process("./chall")
+
+def main():
+    r = conn()
+    libc = CDLL("libc.so.6")
+    libc.srand(now)
+    hand = [hex(libc.rand() & 0xFF) for _ in range(14)]
+    r.interactive()
+
+main()
+```
+
+<Tip>
+You can predict every value `rand()` produces by seeding your own libc with the
+same epoch time.
+</Tip>
+
+## Final notes
+
+<Note>
+That's every component: `ChallengeInfo`, `Info`, `Important`, `Warning`, `Tip`,
+`Note`, code blocks with copy + line numbers, and the scrollspy TOC on the right.
+</Note>

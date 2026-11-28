@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { allowedSpotifyText } from "@/lib/spotify-filter";
 import { useEffect, useState } from "react";
 
 interface NowPlayingData {
+  safeForDisplay?: boolean;
   isPlaying: boolean;
+  status?: "ready" | "unconfigured" | "unavailable" | "empty";
   title?: string;
   artist?: string;
   album?: string;
@@ -12,6 +15,20 @@ interface NowPlayingData {
   songUrl?: string;
   progressMs?: number;
   durationMs?: number;
+}
+
+const TRACK_CACHE_KEY = "spotify-last-allowed-track-v1";
+function canDisplay(data: NowPlayingData | null): data is NowPlayingData & {
+  safeForDisplay: true;
+  title: string;
+  songUrl: string;
+} {
+  return Boolean(
+    data?.safeForDisplay &&
+      data.title &&
+      data.songUrl &&
+      allowedSpotifyText(data.title, data.artist),
+  );
 }
 
 function formatTime(ms: number) {
@@ -33,27 +50,65 @@ export default function NowPlaying() {
   const [data, setData] = useState<NowPlayingData | null>(null);
   const [progress, setProgress] = useState(0);
 
-  // Poll the API every 20s.
+  // Poll while the page is visible; avoid overlapping requests.
   useEffect(() => {
     let active = true;
+    let loading = false;
+    let controller: AbortController | undefined;
+    try {
+      sessionStorage.removeItem("spotify-last-track");
+      const saved = sessionStorage.getItem(TRACK_CACHE_KEY);
+      if (saved) {
+        const track: NowPlayingData = JSON.parse(saved);
+        if (canDisplay(track)) setData({ ...track, isPlaying: false });
+      }
+    } catch {
+      // Storage can be unavailable in private browsing.
+    }
     async function load() {
+      if (loading || document.hidden) return;
+      loading = true;
+      const requestController = new AbortController();
+      controller = requestController;
+      const timeout = setTimeout(() => requestController.abort(), 25000);
       try {
-        const res = await fetch("/api/now-playing");
+        const res = await fetch("/api/now-playing", {
+          signal: requestController.signal,
+        });
+        if (!res.ok) throw new Error("Spotify unavailable");
         const json: NowPlayingData = await res.json();
         if (!active) return;
         setData(json);
+        if (canDisplay(json)) {
+          try {
+            sessionStorage.setItem(TRACK_CACHE_KEY, JSON.stringify(json));
+          } catch {
+            // Listening metadata still displays when storage is unavailable.
+          }
+        }
         if (json.isPlaying && typeof json.progressMs === "number") {
           setProgress(json.progressMs);
         }
       } catch {
-        // ignore transient errors
+        if (active)
+          setData((previous) =>
+            canDisplay(previous)
+              ? { ...previous, isPlaying: false }
+              : { isPlaying: false, status: "unavailable" },
+          );
+      } finally {
+        clearTimeout(timeout);
+        loading = false;
       }
     }
     load();
-    const id = setInterval(load, 20000);
+    const id = setInterval(load, 30000);
+    document.addEventListener("visibilitychange", load);
     return () => {
       active = false;
       clearInterval(id);
+      controller?.abort();
+      document.removeEventListener("visibilitychange", load);
     };
   }, []);
 
@@ -66,11 +121,17 @@ export default function NowPlaying() {
     return () => clearInterval(id);
   }, [data]);
 
-  if (!data || !data.isPlaying) {
+  if (!canDisplay(data)) {
     return (
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <SpotifyIcon className="size-4" />
-        Not currently listening to anything
+        {!data
+          ? "Loading Spotify…"
+          : data.status === "unconfigured"
+            ? "Spotify not connected yet"
+            : data.status === "empty"
+              ? "No recent songs to display"
+              : "Spotify temporarily unavailable"}
       </div>
     );
   }
@@ -92,30 +153,34 @@ export default function NowPlaying() {
         <img
           src={data.albumImageUrl}
           alt={data.album ?? "Album cover"}
-          className="size-14 shrink-0 rounded-md"
+          className="size-14 shrink-0 self-end rounded-md"
         />
       )}
       <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <SpotifyIcon className="size-3.5 text-green-500" />
-          Listening to…
+        <div className="mb-2 flex items-center gap-1.5 text-xs text-muted-foreground">
+          <SpotifyIcon className="size-3.5" />
+          {data.isPlaying
+            ? "Currently listening on Spotify"
+            : "Last listened to on Spotify"}
         </div>
         <p className="truncate text-sm font-semibold">{data.title}</p>
         <p className="truncate text-xs text-muted-foreground">{data.artist}</p>
-        <div className="mt-1.5 flex items-center gap-2">
-          <span className="text-[10px] tabular-nums text-muted-foreground">
-            {formatTime(progress)}
-          </span>
-          <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
-            <div
-              className="h-full rounded-full bg-green-500 transition-all duration-1000 ease-linear"
-              style={{ width: `${pct}%` }}
-            />
+        {data.isPlaying && (
+          <div className="mt-1.5 flex items-center gap-2">
+            <span className="text-[10px] tabular-nums text-muted-foreground">
+              {formatTime(progress)}
+            </span>
+            <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
+              <div
+                className="h-full rounded-full bg-white transition-all duration-1000 ease-linear"
+                style={{ width: `${pct}%` }}
+              />
+            </div>
+            <span className="text-[10px] tabular-nums text-muted-foreground">
+              {formatTime(data.durationMs ?? 0)}
+            </span>
           </div>
-          <span className="text-[10px] tabular-nums text-muted-foreground">
-            {formatTime(data.durationMs ?? 0)}
-          </span>
-        </div>
+        )}
       </div>
     </Link>
   );

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BLOG_ENABLED } from "@/lib/features";
 import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
@@ -30,11 +31,13 @@ export default function Header() {
       <div className="mx-auto max-w-3xl px-8 py-6">
         <nav className="flex items-center justify-between">
           <ul className="flex gap-4 sm:gap-8">
-            {navLinks.map((nav, id) => (
-              <li key={id} className="link">
-                <Link href={nav.href}>{nav.name}</Link>
-              </li>
-            ))}
+            {navLinks
+              .filter((nav) => BLOG_ENABLED || nav.href !== "/blog")
+              .map((nav, id) => (
+                <li key={id} className="link">
+                  <Link href={nav.href}>{nav.name}</Link>
+                </li>
+              ))}
           </ul>
           <div className="flex gap-2 sm:gap-4">
             <ThemeToggle />

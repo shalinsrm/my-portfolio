@@ -9,7 +9,7 @@ export default function Socials() {
   return (
     <section className="flex gap-6">
       {socials.map((item) => {
-        // The Email icon points to the internal contact form — open it in the
+        // The Email icon points to the internal contact form - open it in the
         // same tab instead of a new one.
         const sameTab = item.name === "Email";
         return (

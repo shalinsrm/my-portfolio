@@ -12,7 +12,7 @@ export const metadata = {
 const ctfPlacements = [
   {
     place: "1st / 5th",
-    title: "National Cyber League — Spring 2026",
+    title: "National Cyber League - Spring 2026",
     detail:
       "1st HS team of 691 · 5th overall of 3634 · solved every challenge (top 0.1%)",
     year: "2026",
@@ -82,7 +82,7 @@ const ctfPlacements = [
   },
   {
     place: "11th",
-    title: "National Cyber League — Fall 2025",
+    title: "National Cyber League - Fall 2025",
     detail: "11th of 454 teams (graduate/collegiate) · 2950/3000",
     year: "2025",
     date: "2025-11-09",
@@ -109,7 +109,7 @@ const ctfPlacements = [
   {
     place: "20th",
     title: "DEF CON CTF Qualifiers",
-    detail: "20th of 686 teams — one of the hardest CTFs in the world",
+    detail: "20th of 686 teams - one of the hardest CTFs in the world",
     year: "2026",
     date: "2026-05-24",
     image: "/defconctf2026.png",
@@ -177,17 +177,6 @@ export default function Achievements() {
     <article className="mt-8 flex flex-col gap-16 pb-16">
       {/* ---- Capture the Flag (CTF) placements ---- */}
       <section className="flex flex-col gap-6">
-        <div className="flex flex-col gap-2">
-          <h2 className="title text-2xl sm:text-3xl">
-            capture the flag (ctf) placements
-          </h2>
-          <p className="max-w-2xl text-sm text-muted-foreground">
-            A CTF (Capture The Flag) is a cybersecurity game where you solve
-            puzzles and hack intentionally vulnerable systems to find hidden
-            strings called &ldquo;flags&rdquo;. It&apos;s one of the best ways to
-            build real ethical-hacking skills - and a hobby that&apos;s consumed more weekends than I&apos;d like to admit 😅
-          </p>
-        </div>
         <CtfPlacements placements={ctfPlacements} initialCount={3} />
       </section>
 

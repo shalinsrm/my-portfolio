@@ -94,12 +94,28 @@
     @apply p-0 leading-[1.75];
   }
   .prose code {
-    @apply rounded-lg px-1 py-0.5;
+    @apply rounded-md bg-muted px-1.5 py-0.5 font-normal;
   }
-  .prose code span {
-    @apply font-medium;
+  /* Remove Tailwind Typography's default backtick marks around inline code. */
+  .prose code::before,
+  .prose code::after {
+    content: "" !important;
   }
   .input-error {
     @apply ml-1 mt-2 text-sm text-rose-400;
+  }
+  /* Line numbers for fenced code blocks (sugar-high wraps lines in .sh__line). */
+  .code-block code {
+    counter-reset: sh-line;
+  }
+  .code-block .sh__line::before {
+    counter-increment: sh-line;
+    content: counter(sh-line);
+    display: inline-block;
+    width: 1.25rem;
+    margin-right: 1.25rem;
+    text-align: right;
+    color: hsl(var(--muted-foreground) / 0.4);
+    user-select: none;
   }
 }
