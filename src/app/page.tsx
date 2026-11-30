@@ -3,7 +3,6 @@ import LinkWithIcon from "@/components/LinkWithIcon";
 import Posts from "@/components/Posts";
 import Projects from "@/components/Projects";
 import Socials from "@/components/Socials";
-import NowPlaying from "@/components/NowPlaying";
 import { getPosts } from "@/lib/posts";
 import { BLOG_ENABLED } from "@/lib/features";
 import { ArrowDown, ArrowDownRight, ArrowRightIcon } from "lucide-react";
@@ -38,7 +37,7 @@ export default async function Home() {
             Hey! I'm Shalin 👋
           </h1>
 
-          <p className="mt-4 whitespace-nowrap text-sm font-medium sm:text-base">
+          <p className="mt-6 whitespace-nowrap text-sm font-medium sm:text-base">
             I'm an avid cybersecurity enthusiast &
           </p>
 
@@ -67,12 +66,9 @@ export default async function Home() {
             instead.
           </p> */}
 
-          <section className="mt-4 flex flex-wrap items-center gap-4">
+          <section className="mt-6 flex flex-wrap items-center gap-4">
             <Socials />
           </section>
-          <div className="mt-5 w-full">
-            <NowPlaying />
-          </div>
         </div>
       </section>
 
