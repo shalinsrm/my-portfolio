@@ -6,10 +6,10 @@
       "image": "/pincer.png",
       "tags": [
         "AI Security",
-        "LLM Agents",
-        "Digital Twins",
         "Access Control",
         "Cryptography",
+        "Digital Twins",
+        "LLM Agents",
         "Least Privilege"
       ],
       "links": [
@@ -25,8 +25,8 @@
       "description": "Built an Azure lifecycle automation system for Alameda County IT Department, automating sandbox expiration reminders, budgets, and resource cleanup using Terraform.",
       "image": "/itd.png",
       "tags": [
-        "Microsoft Azure",
         "Terraform",
+        "Microsoft Azure",
         "PowerShell",
         "Microsoft Graph API",
         "Azure Automation"
@@ -38,11 +38,11 @@
       "description": "The official website for the Foothill DECA chapter - chapter information, events, and resources for members.",
       "image": "/foothilldecawebsite.png",
       "tags": [
-        "React",
-        "Vite",
-        "Formspree",
         "CI/CD (GitHub + Vercel)",
-        "Lucide React"
+        "Formspree",
+        "Lucide React",
+        "React",
+        "Vite"
       ],
       "links": [
         {
@@ -58,10 +58,10 @@
       "image": "/thiswebsite.png",
       "tags": [
         "Next.js",
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
         "Radix UI",
+        "React",
+        "Tailwind CSS",
+        "TypeScript",
         "Vercel"
       ],
       "links": [
@@ -77,12 +77,12 @@
       "description": "Website I built for my local nonprofit, the Pleasanton Community of Character Collaborative - and helped build their social media.",
       "image": "/communityofcharacterwebsite.png",
       "tags": [
-        "Wix",
         "CMS",
-        "SEO",
         "Graphic Design",
+        "Marketing",
+        "SEO",
         "Social Media",
-        "Marketing"
+        "Wix"
       ],
       "links": [
         {

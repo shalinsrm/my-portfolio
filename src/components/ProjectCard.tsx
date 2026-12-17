@@ -43,7 +43,7 @@ export function ProjectCard({ project }: Props) {
       <CardFooter className="flex flex-col items-start gap-4">
         {tags && tags.length > 0 && (
           <div className="flex flex-wrap gap-1">
-            {tags.toSorted().map((tag) => (
+            {tags.map((tag) => (
               <Badge
                 key={tag}
                 className="px-1 py-0 text-[10px]"
