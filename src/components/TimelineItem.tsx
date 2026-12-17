@@ -17,14 +17,10 @@ export default function TimelineItem({ experience }: Props) {
       <Link
         href={href}
         target="_blank"
-        className="absolute -left-16 top-4 flex items-center justify-center rounded-full bg-white"
+        className="absolute left-[calc(-4rem-0.5px)] top-4 rounded-full"
       >
-        <Avatar className="size-12 border">
-          <AvatarImage
-            src={logo}
-            alt={name}
-            className="bg-background object-contain"
-          />
+        <Avatar className="size-12 border bg-background">
+          <AvatarImage src={logo} alt={name} className="object-contain" />
           <AvatarFallback>{name[0]}</AvatarFallback>
         </Avatar>
       </Link>

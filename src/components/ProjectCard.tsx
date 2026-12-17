@@ -54,17 +54,23 @@ export function ProjectCard({ project }: Props) {
             ))}
           </div>
         )}
-        {links && links.length > 0 && (
+        {links && links.length > 0 ? (
           <div className="flex flex-row flex-wrap items-start gap-1">
             {links.toSorted().map((link, idx) => (
               <Link href={link?.href} key={idx} target="_blank">
-                <Badge key={idx} className="flex gap-2 px-2 py-1 text-[10px]">
+                <Badge
+                  key={idx}
+                  className="flex gap-2 px-2 py-1 text-[10px] leading-[15px]"
+                >
                   <Icon name={link.icon} className="size-3" />
                   {link.name}
                 </Badge>
               </Link>
             ))}
           </div>
+        ) : (
+          // Reserve one link row when cards are displayed side by side.
+          <div aria-hidden="true" className="hidden h-[25px] sm:block" />
         )}
       </CardFooter>
     </Card>

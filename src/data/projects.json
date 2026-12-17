@@ -21,6 +21,19 @@
       ]
     },
     {
+      "name": "Azure POC Lifecycle Automation",
+      "description": "Built an Azure lifecycle automation system for Alameda County IT Department, automating sandbox expiration reminders, budgets, and resource cleanup using Terraform.",
+      "image": "/itd.png",
+      "tags": [
+        "Microsoft Azure",
+        "Terraform",
+        "PowerShell",
+        "Microsoft Graph API",
+        "Azure Automation"
+      ],
+      "links": []
+    },
+    {
       "name": "Foothill DECA Website",
       "description": "The official website for the Foothill DECA chapter - chapter information, events, and resources for members.",
       "image": "/foothilldecawebsite.png",

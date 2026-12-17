@@ -43,7 +43,7 @@ const ctfPlacements = [
   {
     place: "5th",
     title: "TJCTF 2026",
-    detail: "5th place · high school bracket",
+    detail: "5th place",
     year: "2026",
     date: "2026-05-17",
     image: "/tjctf.png",
@@ -59,7 +59,7 @@ const ctfPlacements = [
   {
     place: "9th",
     title: "US Cyber Games SVI CTF",
-    detail: "9th of 549 individually · Earned a spot in the US Cyber Combine",
+    detail: "9th of 549 individually",
     year: "2026",
     date: "2026-06-14",
     image: "/uscyberopen2026playercard.png",
@@ -109,7 +109,7 @@ const ctfPlacements = [
   {
     place: "20th",
     title: "DEF CON CTF Qualifiers",
-    detail: "20th of 686 teams - one of the hardest CTFs in the world",
+    detail: "20th of 686 teams",
     year: "2026",
     date: "2026-05-24",
     image: "/defconctf2026.png",
