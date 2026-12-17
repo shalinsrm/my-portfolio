@@ -10,7 +10,7 @@ export default function Footer() {
           <p className="text-xs text-muted-foreground">
             &copy; {new Date().getFullYear()}{" "}
             <Link className="link" href="/">
-              sha1in.xyz
+              shalinm.com
             </Link>
           </p>
         </section>
