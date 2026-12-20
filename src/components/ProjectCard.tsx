@@ -20,7 +20,7 @@ export function ProjectCard({ project }: Props) {
   const { name, description, image, tags, links } = project;
 
   return (
-    <Card className="flex flex-col">
+    <Card className="flex flex-col pb-6 sm:row-span-4 sm:grid sm:grid-rows-subgrid sm:gap-y-0">
       <CardHeader>
         {image && (
           <LightboxImage
@@ -32,47 +32,35 @@ export function ProjectCard({ project }: Props) {
           />
         )}
       </CardHeader>
-      {/* grow pushes the footer (tags + links) to the bottom so the tags
-          line up across cards regardless of title/description length. */}
-      <CardContent className="flex grow flex-col gap-2">
+      <CardContent className="flex flex-col gap-2">
         <CardTitle>{name}</CardTitle>
         <Markdown className="prose max-w-full text-pretty font-sans text-xs text-muted-foreground dark:prose-invert">
           {description}
         </Markdown>
       </CardContent>
-      <CardFooter className="flex flex-col items-start gap-4">
-        {tags && tags.length > 0 && (
-          <div className="flex flex-wrap gap-1">
-            {tags.map((tag) => (
-              <Badge
-                key={tag}
-                className="px-1 py-0 text-[10px]"
-                variant="secondary"
-              >
-                {tag}
-              </Badge>
-            ))}
-          </div>
-        )}
-        {links && links.length > 0 ? (
-          <div className="flex flex-row flex-wrap items-start gap-1">
-            {links.toSorted().map((link, idx) => (
-              <Link href={link?.href} key={idx} target="_blank">
-                <Badge
-                  key={idx}
-                  className="flex gap-2 px-2 py-1 text-[10px] leading-[15px]"
-                >
-                  <Icon name={link.icon} className="size-3" />
-                  {link.name}
-                </Badge>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          // Reserve one link row when cards are displayed side by side.
-          <div aria-hidden="true" className="hidden h-[25px] sm:block" />
-        )}
+      <CardFooter className="flex-wrap content-start gap-1 pb-0">
+        {tags?.map((tag) => (
+          <Badge
+            key={tag}
+            className="px-1 py-0 text-[10px]"
+            variant="secondary"
+          >
+            {tag}
+          </Badge>
+        ))}
       </CardFooter>
+      {links && links.length > 0 && (
+        <CardFooter className="flex-wrap items-start gap-1 pb-0 pt-4">
+          {links.toSorted().map((link, idx) => (
+            <Link href={link?.href} key={idx} target="_blank">
+              <Badge className="flex gap-2 px-2 py-1 text-[10px] leading-[15px]">
+                <Icon name={link.icon} className="size-3" />
+                {link.name}
+              </Badge>
+            </Link>
+          ))}
+        </CardFooter>
+      )}
     </Card>
   );
 }

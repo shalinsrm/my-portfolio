@@ -21,6 +21,26 @@
       ]
     },
     {
+      "name": "Scoremap",
+      "description": "Built a modern, secure wrapper around our high school’s grade portal with real-time what-if grade calculations. At its peak, Scoremap served 3,000+ students across 8+ schools.",
+      "image": "/scoremap.png",
+      "tags": [
+        "JavaScript",
+        "TypeScript",
+        "HTML",
+        "CSS",
+        "React",
+        "Vite"
+      ],
+      "links": [
+        {
+          "name": "Website",
+          "href": "https://www.scoremap.org/",
+          "icon": "globe"
+        }
+      ]
+    },
+    {
       "name": "Azure POC Lifecycle Automation",
       "description": "Built an Azure lifecycle automation system for Alameda County IT Department, automating sandbox expiration reminders, budgets, and resource cleanup using Terraform.",
       "image": "/itd.png",
